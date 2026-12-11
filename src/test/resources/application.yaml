@@ -1,0 +1,11 @@
+# Tests run without a Vault server.
+spring:
+  application:
+    name: vault-demo
+  cloud:
+    vault:
+      enabled: false
+
+db:
+  username: test_user
+  password: test_password

@@ -1,0 +1,17 @@
+### WAY 1: values loaded from Vault at startup (@Value)
+GET http://localhost:8080/api/startup-values
+
+### WAY 2a: save key-value pairs at secret/vault-demo/payment
+PUT http://localhost:8080/api/secrets/vault-demo/payment
+Content-Type: application/json
+
+{ "merchantId": "M-1001", "apiSecret": "my-payment-secret" }
+
+### WAY 2b: read all pairs at that path
+GET http://localhost:8080/api/secrets/vault-demo/payment
+
+### WAY 2c: read one value
+GET http://localhost:8080/api/secrets/vault-demo/payment?key=apiSecret
+
+### WAY 2d: read one of the pairs init.sh saved
+GET http://localhost:8080/api/secrets/vault-demo?key=api.key

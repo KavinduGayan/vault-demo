@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: vault-demo        # Spring reads the Vault path secret/vault-demo
+
+  config:
+    import: vault://        # load Vault's key-value pairs at startup
+
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: root           # dev-mode token (never use root in real apps)
+      kv:
+        backend: secret     # the KV store in Vault
+        default-context: vault-demo
